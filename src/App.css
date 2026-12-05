@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 0;
+  padding: 22px clamp(16px, 3vw, 32px);
   position: sticky;
   top: 0;
   background: rgba(247, 251, 255, 0.95);
@@ -138,6 +138,7 @@ button:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 12px 22px;
   border-radius: 999px;
   text-decoration: none;
@@ -627,18 +628,20 @@ button:hover {
   background: #0f1d2d;
   color: #dfeaf9;
   margin-top: 20px;
-  padding: 34px 0;
+  padding: 34px clamp(16px, 3vw, 32px);
 }
 
 .footer-inner {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  gap: 30px;
+  align-items: start;
+  gap: clamp(20px, 3vw, 30px);
 }
 
 .footer-inner p,
 .footer-inner li {
   color: #cfe0f7;
+  overflow-wrap: anywhere;
 }
 
 .footer-inner ul {
@@ -658,6 +661,62 @@ button:hover {
   color: #fff;
 }
 
+.footer-inner a {
+  color: #dfeaf9;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-inner a:hover,
+.footer-inner a:focus-visible {
+  color: #ffb300;
+}
+
+.footer-social-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.social-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.instagram-button {
+  background: linear-gradient(135deg, #f58529, #dd2a7b 50%, #8134af);
+}
+
+.facebook-button {
+  background: #1877f2;
+}
+
+.social-button:hover,
+.footer-inner .footer-social-links .social-button:hover {
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.footer-inner .footer-social-links .social-button {
+  color: #fff;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.cta-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 980px) {
   .hero {
     grid-template-columns: 1fr;
@@ -670,19 +729,25 @@ button:hover {
   }
 
   .footer-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
   .topbar {
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
     align-items: flex-start;
+    padding: 14px 16px;
   }
 
   .main-nav {
-    gap: 12px;
+    width: 100%;
+    gap: 10px 14px;
+  }
+
+  .main-nav a {
+    font-size: 0.82rem;
   }
 
   .route-grid,
@@ -696,6 +761,10 @@ button:hover {
   .contact-box {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -826,6 +895,173 @@ button:hover {
 
 .service-list li::before {
   content: '';
+}
+
+/* Responsive layout consistency */
+@media (max-width: 1024px) {
+  .container {
+    width: min(1180px, calc(100% - 28px));
+  }
+
+  .hero {
+    padding: 48px 18px 36px;
+  }
+
+  .route-grid,
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .destination-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .brand-logo {
+    height: 48px;
+  }
+
+  .main-nav {
+    justify-content: flex-start;
+  }
+
+  .hero {
+    padding: 36px 16px 28px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 10vw, 3.2rem);
+  }
+
+  .hero-copy p {
+    font-size: 1rem;
+  }
+
+  .hero-actions,
+  .contact-actions {
+    width: 100%;
+  }
+
+  .hero-actions .cta-btn,
+  .contact-actions .cta-btn {
+    flex: 1 1 150px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-stats div {
+    min-width: 0;
+  }
+
+  .hero-panel {
+    padding: 24px 18px;
+  }
+
+  .popular,
+  .fleet,
+  .why-us,
+  .destination-section,
+  .reviews,
+  .faq,
+  .contact {
+    padding: 36px 0;
+  }
+
+  .fleet-card {
+    padding: 16px 12px;
+  }
+
+  .car-icon {
+    width: min(300px, 100%);
+    height: auto;
+  }
+
+  .destination-grid,
+  .review-grid,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-box {
+    padding: 28px 20px;
+  }
+
+  .site-footer {
+    padding: 28px 16px;
+  }
+
+  .footer-social-links {
+    gap: 10px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
+  .brand-logo {
+    height: 42px;
+  }
+
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .main-nav a {
+    text-align: center;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.85rem, 11vw, 2.5rem);
+  }
+
+  .hero-stats,
+  .route-grid,
+  .fleet-grid,
+  .feature-grid,
+  .destination-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .route-box {
+    align-items: flex-start;
+  }
+
+  .hero-actions .cta-btn,
+  .contact-actions .cta-btn {
+    flex-basis: 100%;
+  }
+
+  .section-heading h2 {
+    font-size: 2rem;
+  }
+
+  .footer-social-links {
+    flex-direction: column;
+  }
+}
+
+.home-page main > section.container {
+  padding-inline: clamp(16px, 3vw, 32px);
 }
 
 /* Scrollbar Styling */

@@ -30,6 +30,64 @@ const businessStructuredData = {
   },
 };
 
+function SocialLinks() {
+  return (
+    <>
+      <a
+        className="cta-btn social-button instagram-button"
+        href="https://www.instagram.com/swastiktaxiservices"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Swastik Taxi Services on Instagram"
+      >
+        <svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+        </svg>
+        Instagram
+      </a>
+      <a
+        className="cta-btn social-button facebook-button"
+        href="https://www.facebook.com/swastiktaxiservices/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Swastik Taxi Services on Facebook"
+      >
+        <svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="currentColor" />
+          <path d="M13.6 21v-8h2.7l.4-3h-3.1V8.2c0-.9.3-1.5 1.6-1.5h1.7V4a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.7v8h3.4z" fill="#1877f2" />
+        </svg>
+        Facebook
+      </a>
+    </>
+  );
+}
+
+function ActionIcon({ type }) {
+  return (
+    <svg className="cta-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {type === 'taxi' && (
+        <>
+          <path d="M4 11l1.7-5.1A2 2 0 017.6 4.5h8.8a2 2 0 011.9 1.4L20 11v8h-2v-2H6v2H4v-8z" fill="currentColor" />
+          <path d="M7.2 10h9.6l-1.1-3.5H8.3L7.2 10z" fill="#ffb300" />
+          <circle cx="7.5" cy="13.5" r="1" fill="#0d1f3d" />
+          <circle cx="16.5" cy="13.5" r="1" fill="#0d1f3d" />
+        </>
+      )}
+      {type === 'phone' && (
+        <path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.56 1 1 0 01-.25 1z" fill="currentColor" />
+      )}
+      {type === 'whatsapp' && (
+        <>
+          <path d="M12 2a9.5 9.5 0 00-8.1 14.5L2.7 21l4.7-1.2A9.5 9.5 0 1012 2z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M8.2 7.3c-.3 0-.7.1-.9.5-.3.3-.9.9-.9 2.2s.9 2.6 1 2.8c.1.2 1.8 2.9 4.4 3.9 2.2.9 2.6.7 3.1.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.3-.1-.1-.3-.2-.7-.4l-1.8-.9c-.2-.1-.4-.1-.6.2l-.8 1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.7-.4z" fill="currentColor" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function Home() {
   const isAuthenticated = localStorage.getItem('token') !== null;
   
@@ -118,9 +176,10 @@ function Home() {
             </p>
 
             <div className="hero-actions">
-              { <Link to="/booking" className="cta-btn primary">Book Taxi</Link> }
-           <a className="cta-btn secondary" href="tel:+919456103026">Call Now</a>
-              <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer">WhatsApp</a>
+              <Link to="/booking" className="cta-btn primary"><ActionIcon type="taxi" />Book Taxi</Link>
+              <a className="cta-btn secondary" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
+              <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer"><ActionIcon type="whatsapp" />WhatsApp</a>
+              <SocialLinks />
             </div>
 
             <div className="hero-stats">
@@ -170,8 +229,8 @@ function Home() {
             Swastik Taxi Services offers one-way and round-trip bookings for listed routes from Joshimath, including Auli, Badrinath, Govindghat and Rishikesh. Choose your route and vehicle in the booking form to see an estimated fare. Call or WhatsApp us to confirm availability and the final fare before your journey.
           </p>
           <div className="hero-actions">
-            <Link to="/booking" className="cta-btn primary">Check Route Fare</Link>
-            <a className="cta-btn secondary" href="tel:+919456103026">Call to Confirm</a>
+            <Link to="/booking" className="cta-btn primary"><ActionIcon type="taxi" />Check Route Fare</Link>
+            <a className="cta-btn secondary" href="tel:+919456103026"><ActionIcon type="phone" />Call to Confirm</a>
           </div>
         </section>
 
@@ -293,15 +352,15 @@ function Home() {
             </div>
 
             <div className="contact-actions">
-              <a className="cta-btn primary" href="tel:+919456103026">Call Now</a>
-              <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a className="cta-btn primary" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
+              <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer"><ActionIcon type="whatsapp" />WhatsApp</a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
+      <footer className="site-footer container">
+        <div className="footer-inner">
           <div>
             <div className="logo-title footer-brand">SWASTIK</div>
             <p>Safe and comfortable taxi journeys across Uttarakhand.</p>
@@ -321,6 +380,7 @@ function Home() {
             <ul>
               <li>+91 94561 03026</li>
               <li>chauhanshailesh906@gmail.com</li>
+              <li className="footer-social-links"><SocialLinks /></li>
             </ul>
           </div>
         </div>
