@@ -69,10 +69,11 @@ function ActionIcon({ type }) {
     <svg className="cta-icon" viewBox="0 0 24 24" aria-hidden="true">
       {type === 'taxi' && (
         <>
-          <path d="M4 11l1.7-5.1A2 2 0 017.6 4.5h8.8a2 2 0 011.9 1.4L20 11v8h-2v-2H6v2H4v-8z" fill="currentColor" />
-          <path d="M7.2 10h9.6l-1.1-3.5H8.3L7.2 10z" fill="#ffb300" />
-          <circle cx="7.5" cy="13.5" r="1" fill="#0d1f3d" />
-          <circle cx="16.5" cy="13.5" r="1" fill="#0d1f3d" />
+          <rect x="9" y="2" width="6" height="3.5" rx="1" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M4 11l1.7-4.5A2 2 0 017.6 5h8.8a2 2 0 011.9 1.5L20 11v6h-3v-2H7v2H4v-6z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M7.2 7h9.6l1.1 2.8H6.1L7.2 7z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <circle cx="7.3" cy="13" r=".8" fill="currentColor" />
+          <circle cx="16.7" cy="13" r=".8" fill="currentColor" />
         </>
       )}
       {type === 'phone' && (
