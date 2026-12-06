@@ -13,6 +13,8 @@ export const pickupLocations = [
   'Govindghat',
   'Auli',
   'Joshimath',
+  'Haridwar',
+  'Dehradun',
 ];
 
 export const vehicles = [

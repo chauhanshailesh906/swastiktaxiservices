@@ -415,6 +415,122 @@
   margin-bottom: 0;
 }
 
+.service-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px clamp(12px, 2vw, 20px) 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.service-breadcrumb a {
+  color: var(--emerald);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.not-found {
+  display: grid;
+  min-height: 55vh;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
+}
+
+.not-found h1,
+.not-found p {
+  margin: 0;
+}
+
+.not-found p {
+  color: var(--muted);
+}
+
+.service-hero {
+  min-height: 500px;
+  margin-top: 16px;
+}
+
+.service-hero .hero-copy h1 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.service-hero .hero-panel {
+  min-height: 340px;
+}
+
+.service-copy .service-description {
+  max-width: 860px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.service-fare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-fare-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(21, 52, 45, 0.07);
+}
+
+.service-fare-card h3 {
+  margin: 0 0 16px;
+  color: var(--forest-dark);
+}
+
+.service-fare-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.service-fare-row strong {
+  color: var(--emerald);
+  white-space: nowrap;
+}
+
+.service-pricing .section-heading > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.route-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.route-card-link:focus-visible {
+  outline: 3px solid var(--emerald);
+  outline-offset: 3px;
+}
+
+.route-card-link strong {
+  margin-top: 16px;
+}
+
+.related-route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-contact .contact-actions {
+  min-width: min(100%, 390px);
+}
+
 .route-grid,
 .fleet-grid,
 .feature-grid,
@@ -425,7 +541,7 @@
 }
 
 .route-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .route-card,
@@ -779,6 +895,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .route-grid,
+  .related-route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -825,6 +946,11 @@
       linear-gradient(145deg, #f8fbf8, #edf4f2);
   }
 
+  .service-hero {
+    min-height: 0;
+    padding: 34px 20px;
+  }
+
   .hero-copy h1 {
     font-size: clamp(2.15rem, 11vw, 3.4rem);
   }
@@ -842,11 +968,16 @@
   }
 
   .route-grid,
+  .related-route-grid,
   .fleet-grid,
   .feature-grid,
   .destination-grid,
   .review-grid,
   .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .service-fare-grid {
     grid-template-columns: 1fr;
   }
 

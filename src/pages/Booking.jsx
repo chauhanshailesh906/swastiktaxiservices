@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import SEO from '../SEO';
 import '../styles/Booking.css';
@@ -14,10 +14,13 @@ const UPI_ID = '9456103026@superyes';
 const WHATSAPP_NUMBER = '919456103026';
 
 const Booking = () => {
+  const [searchParams] = useSearchParams();
+  const requestedPickup = searchParams.get('pickup');
+  const requestedDrop = searchParams.get('drop');
   const [currentStep, setCurrentStep] = useState(1);
-  const [bookingData, setBookingData] = useState({
-    pickupLocation: '',
-    dropLocation: '',
+  const [bookingData, setBookingData] = useState(() => ({
+    pickupLocation: pickupLocations.includes(requestedPickup) ? requestedPickup : '',
+    dropLocation: popularLocations.includes(requestedDrop) ? requestedDrop : '',
     travelDate: '',
     pickupTime: '',
     passengers: 1,
@@ -26,7 +29,7 @@ const Booking = () => {
     customerName: '',
     mobileNumber: '',
     userOffer: '',
-  });
+  }));
 
   const [fareEstimate, setFareEstimate] = useState(null);
   const [paymentConfirmed, setPaymentConfirmed] = useState(false);

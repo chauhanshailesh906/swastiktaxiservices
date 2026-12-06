@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
+import { servicePages } from '../data/servicePages.js';
 
 const SITE_URL = `https://chauhanshailesh906.github.io${import.meta.env.BASE_URL.replace(/\/$/, '')}`;
 const publicAsset = (filename) => `${import.meta.env.BASE_URL}${filename}`;
@@ -7,9 +8,10 @@ const publicAsset = (filename) => `${import.meta.env.BASE_URL}${filename}`;
 const businessStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'TaxiService',
+  '@id': `${SITE_URL}/#business`,
   name: 'Swastik Taxi Services',
   url: `${SITE_URL}/`,
-  image: 'https://chauhanshailesh906.github.io/swastiktaxiservices/logo.png',
+  image: `${SITE_URL}/logo.png`,
   telephone: '+91-94561-03026',
   description:
     'Reliable taxi and cab service for one-way, round-trip and hill travel in Joshimath, Auli, Badrinath, Rishikesh and across Uttarakhand.',
@@ -96,20 +98,14 @@ function ActionIcon({ type }) {
 }
 
 function Home() {
-  const isAuthenticated = localStorage.getItem('token') !== null;
+  const isAuthenticated =
+    typeof window !== 'undefined' && window.localStorage.getItem('token') !== null;
   
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     window.location.reload();
   };
-  const popularRoutes = [
-    { from: 'Haridwar', to: 'Badrinath', time: '7–8 hrs', note: 'Pilgrimage route for comfortable hill travel' },
-    { from: 'Haridwar', to: 'Govindghat', time: '8–9 hrs', note: 'Ideal for Char Dham and valley travel' },
-    { from: 'Haridwar', to: 'Auli', time: '9–10 hrs', note: 'Snowy Himalayan destination route' },
-    { from: 'Haridwar', to: 'Joshimath', time: '8–9 hrs', note: 'Popular route for family and tourist trips' }
-  ];
-
   const fleet = [
     { name: 'Dzire', seats: '4 Seats', details: 'Perfect for solo and couple travel', image: 'dzire.png' },
     { name: 'Ertiga', seats: '6 Seats', details: 'Comfortable for family and group travel', image: 'ertiga.png' }
@@ -169,8 +165,8 @@ function Home() {
   return (
     <div className="home-page">
       <SEO
-        title="Swastik Taxi Services"
-        description="Book reliable taxi and cab service with Swastik Taxi Services in Joshimath, Auli and Badrinath. One-way, round-trip and hill travel across Uttarakhand."
+        title="Taxi Service in Joshimath, Auli & Badrinath | Swastik"
+        description="Book a Joshimath taxi with Swastik Taxi Services for Auli, Badrinath, Govindghat, Haridwar and Dehradun. One-way and round trips. Call +91 94561 03026."
         canonicalPath="/"
         structuredData={structuredData}
       />
@@ -263,21 +259,21 @@ function Home() {
 
         <section className="popular container" id="routes">
           <div className="section-heading">
-            <span>Our Services</span>
-            <h2>Travel with comfort and confidence</h2>
+            <span>Taxi routes</span>
+            <h2>Explore our dedicated taxi services</h2>
           </div>
 
           <div className="route-grid">
-            {popularRoutes.map((route) => (
-              <div className="route-card" key={`${route.from}-${route.to}`}>
+            {servicePages.map((route) => (
+              <Link className="route-card route-card-link" key={route.path} to={`${route.path}/`}>
                 <div className="route-city">
-                  <span>{route.from}</span>
+                  <span>{route.fromLabel}</span>
                   <span className="route-arrow">→</span>
-                  <span>{route.to}</span>
+                  <span>{route.toLabel}</span>
                 </div>
-                <strong>{route.time}</strong>
-                <p>{route.note}</p>
-              </div>
+                <strong>{route.cardLabel}</strong>
+                <p>{route.cardDescription}</p>
+              </Link>
             ))}
           </div>
         </section>
@@ -291,7 +287,7 @@ function Home() {
           <div className="fleet-grid">
             {fleet.map((car) => (
               <div className="fleet-card" key={car.name}>
-                <img src={publicAsset(car.image)} alt={car.name} className="car-icon" />
+                <img src={publicAsset(car.image)} alt={car.name} className="car-icon" loading="lazy" decoding="async" />
                 <h3>{car.name}</h3>
                 <p className="seats">{car.seats}</p>
                 <p>{car.details}</p>
@@ -327,7 +323,7 @@ function Home() {
             {destinations.map((place) => (
               <div className="destination-card" key={place.title}>
                 <div className="destination-image">
-                  <img src={publicAsset(place.image)} alt={place.title} className="destination-icon" />
+                  <img src={publicAsset(place.image)} alt={place.title} className="destination-icon" loading="lazy" decoding="async" />
                 </div>
                 <div className="destination-text">
                   <h3>{place.title}</h3>
