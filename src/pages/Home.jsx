@@ -216,7 +216,7 @@ function Home() {
 
           <div className="hero-panel">
             <div className="trip-badge">Popular route</div>
-            <h3>Haridwar → Badrinath</h3>
+            <h2>Haridwar → Badrinath</h2>
             <div className="route-box">
               <div>
                 <span>Departure</span>
@@ -397,7 +397,7 @@ function Home() {
           </div>
 
           <div>
-            <h4>Quick links</h4>
+            <h3>Quick links</h3>
             <ul>
               <li><a href="#routes">Popular Routes</a></li>
               <li><a href="#fleet">Fleet</a></li>
@@ -406,7 +406,7 @@ function Home() {
           </div>
 
           <div>
-            <h4>Contact</h4>
+            <h3>Contact</h3>
             <ul>
               <li>Service area: Joshimath, Uttarakhand</li>
               <li><a href="tel:+919456103026">+91 94561 03026</a></li>

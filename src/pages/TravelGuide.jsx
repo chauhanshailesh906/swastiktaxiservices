@@ -96,7 +96,7 @@ function TravelGuide({ guide }) {
             <p>Safe and comfortable taxi journeys across Uttarakhand.</p>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h3>Contact</h3>
             <ul>
               <li><a href="tel:+919456103026">+91 94561 03026</a></li>
               <li><a href="mailto:chauhanshailesh906@gmail.com">chauhanshailesh906@gmail.com</a></li>

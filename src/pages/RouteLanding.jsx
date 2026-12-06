@@ -76,7 +76,7 @@ function RouteLanding({ page }) {
 
           <div className="hero-panel">
             <div className="trip-badge">{page.drop ? 'Taxi route' : 'Local taxi service'}</div>
-            <h3>{page.drop ? `${page.fromLabel} → ${page.toLabel}` : page.title}</h3>
+            <h2>{page.drop ? `${page.fromLabel} → ${page.toLabel}` : page.title}</h2>
             <div className="route-box">
               <div>
                 <span>Pickup</span>
@@ -225,7 +225,7 @@ function RouteLanding({ page }) {
             <p>Safe and comfortable taxi journeys across Uttarakhand.</p>
           </div>
           <div>
-            <h4>Taxi pages</h4>
+            <h3>Taxi pages</h3>
             <ul>
               {servicePages.map((route) => (
                 <li key={route.path}><Link to={canonicalPath(route.path)}>{route.title}</Link></li>
@@ -233,7 +233,7 @@ function RouteLanding({ page }) {
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h3>Contact</h3>
             <ul>
               <li><a href="tel:+919456103026">+91 94561 03026</a></li>
               <li><a href="mailto:chauhanshailesh906@gmail.com">chauhanshailesh906@gmail.com</a></li>

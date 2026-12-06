@@ -4,7 +4,7 @@
   --forest: #174b55;
   --forest-dark: #123843;
   --emerald: #287b78;
-  --amber: #d99a45;
+  --amber: #a85d00;
   --cream: #fbfaf6;
   --surface: #ffffff;
   --line: #dce5e7;
@@ -197,7 +197,7 @@
   margin-bottom: 18px;
   border-radius: 999px;
   background: #e8f0ea;
-  color: var(--emerald);
+  color: #1f6764;
   border: 1px solid #cfded5;
   font-size: 0.78rem;
   font-weight: 850;
@@ -292,6 +292,7 @@
   letter-spacing: 0.08em;
 }
 
+.hero-panel h2,
 .hero-panel h3 {
   margin: 0 0 18px;
   font-size: clamp(1.55rem, 3vw, 2.2rem);
@@ -731,7 +732,7 @@
 }
 
 .stars {
-  color: var(--amber);
+  color: #a85d00;
   letter-spacing: 4px;
   font-size: 0.85rem;
 }
@@ -834,11 +835,13 @@
   list-style: none;
 }
 
+.footer-inner h3,
 .footer-inner h4,
 .footer-brand {
   color: #fff;
 }
 
+.footer-inner h3,
 .footer-inner h4 {
   margin: 0 0 10px;
 }
@@ -869,11 +872,11 @@
 }
 
 .instagram-button {
-  background: linear-gradient(135deg, #e44d26, #c13584 65%, #6c4bb5);
+  background: linear-gradient(135deg, #ba351e, #a42a67 65%, #5a3fa0);
 }
 
 .facebook-button {
-  background: #1877f2;
+  background: #0f64d1;
 }
 
 .social-button:hover {
