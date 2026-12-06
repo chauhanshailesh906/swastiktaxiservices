@@ -3,6 +3,7 @@ import SEO from '../SEO';
 import { getBookingFare, vehicles } from '../data/bookingPricing.js';
 import { createRouteStructuredData } from '../data/routeStructuredData.js';
 import { servicePages } from '../data/servicePages.js';
+import { travelGuides } from '../data/travelGuides.js';
 
 const SITE_URL = `https://chauhanshailesh906.github.io${import.meta.env.BASE_URL.replace(/\/$/, '')}`;
 const publicAsset = (filename) => `${import.meta.env.BASE_URL}${filename}`;
@@ -44,7 +45,7 @@ function RouteLanding({ page }) {
 
       <header className="topbar container service-topbar">
         <Link to="/" className="brand-header" aria-label="Swastik Taxi Services home">
-          <img src={publicAsset('logo.png')} alt="Swastik Taxi Services" className="brand-logo" />
+          <img src={publicAsset('logo.webp')} alt="Swastik Taxi Services" className="brand-logo" />
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
           <Link to="/">Home</Link>
@@ -103,6 +104,17 @@ function RouteLanding({ page }) {
             <Link to={bookingUrl} className="cta-btn primary">Check Fare &amp; Book</Link>
             <a className="cta-btn secondary" href="tel:+919456103026">Call +91 94561 03026</a>
           </div>
+        </section>
+
+        <section className="destination-section container service-copy route-planning">
+          <div className="section-heading">
+            <span>Journey planning</span>
+            <h2>{page.journeyPlanning.title}</h2>
+          </div>
+          <p className="service-description">{page.journeyPlanning.intro}</p>
+          <ul className="planning-checklist">
+            {page.journeyPlanning.points.map((point) => <li key={point}>{point}</li>)}
+          </ul>
         </section>
 
         {routeFares.length > 0 && (
@@ -171,6 +183,21 @@ function RouteLanding({ page }) {
               <Link className="route-card route-card-link" key={route.path} to={canonicalPath(route.path)}>
                 <strong>{route.title}</strong>
                 <p>{route.cardDescription}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="popular container service-related">
+          <div className="section-heading">
+            <span>Helpful travel guides</span>
+            <h2>Read before you travel</h2>
+          </div>
+          <div className="related-route-grid">
+            {travelGuides.map((guide) => (
+              <Link className="route-card route-card-link" key={guide.path} to={`${guide.path}/`}>
+                <strong>{guide.title}</strong>
+                <p>{guide.description}</p>
               </Link>
             ))}
           </div>

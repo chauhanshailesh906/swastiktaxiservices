@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
 import { servicePages } from '../data/servicePages.js';
+import { googleReviews, googleReviewsProfileUrl } from '../data/googleReviews.js';
 
 const SITE_URL = `https://chauhanshailesh906.github.io${import.meta.env.BASE_URL.replace(/\/$/, '')}`;
 const publicAsset = (filename) => `${import.meta.env.BASE_URL}${filename}`;
@@ -11,7 +12,7 @@ const businessStructuredData = {
   '@id': `${SITE_URL}/#business`,
   name: 'Swastik Taxi Services',
   url: `${SITE_URL}/`,
-  image: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/logo.webp`,
   telephone: '+91-94561-03026',
   description:
     'Reliable taxi and cab service for one-way, round-trip and hill travel in Joshimath, Auli, Badrinath, Rishikesh and across Uttarakhand.',
@@ -107,8 +108,8 @@ function Home() {
     window.location.reload();
   };
   const fleet = [
-    { name: 'Dzire', seats: '4 Seats', details: 'Perfect for solo and couple travel', image: 'dzire.png' },
-    { name: 'Ertiga', seats: '6 Seats', details: 'Comfortable for family and group travel', image: 'ertiga.png' }
+    { name: 'Dzire', seats: '4 Seats', details: 'Perfect for solo and couple travel', image: 'dzire.webp' },
+    { name: 'Ertiga', seats: '6 Seats', details: 'Comfortable for family and group travel', image: 'ertiga.webp' }
   ];
 
   const reasons = [
@@ -119,17 +120,11 @@ function Home() {
   ];
 
   const destinations = [
-    { title: 'Haridwar', subtitle: 'Spiritual city and gateway to the Himalayas', image: 'haridwar.png' },
-    { title: 'Badrinath', subtitle: 'Sacred shrine and godly pilgrimage stop', image: 'badrinath.png' },
-    { title: 'Govindghat', subtitle: 'Base point for Himalayan journeys', image: 'govindghat.png' },
-    { title: 'Auli', subtitle: 'Panoramic snow-clad hill destination', image: 'auli.jpeg' },
-    { title: 'Joshimath', subtitle: 'A scenic mountain town with spiritual charm', image: 'joshimath.png' }
-  ];
-
-  const reviews = [
-    { name: 'Ritika Sharma', text: 'Very polite driver and the vehicle was spotless. Our trip to Badrinath felt comfortable and safe.' },
-    { name: 'Manoj Verma', text: 'We booked for Joshimath and the service was on time. Definitely recommend for all Himalayan trips.' },
-    { name: 'Sandeep Rawat', text: 'Excellent taxi service with smooth pickup and professional behavior. Highly recommended.' }
+    { title: 'Haridwar', subtitle: 'Spiritual city and gateway to the Himalayas', image: 'haridwar.webp' },
+    { title: 'Badrinath', subtitle: 'Sacred shrine and godly pilgrimage stop', image: 'badrinath.webp' },
+    { title: 'Govindghat', subtitle: 'Base point for Himalayan journeys', image: 'govindghat.webp' },
+    { title: 'Auli', subtitle: 'Panoramic snow-clad hill destination', image: 'auli.webp' },
+    { title: 'Joshimath', subtitle: 'A scenic mountain town with spiritual charm', image: 'joshimath.webp' }
   ];
 
   const faqs = [
@@ -172,7 +167,7 @@ function Home() {
       />
       <header className="topbar container">
         <div className="brand-header">
-          <img src={publicAsset('logo.png')} alt="Swastik Taxi Services" className="brand-logo" />
+          <img src={publicAsset('logo.webp')} alt="Swastik Taxi Services" className="brand-logo" />
         </div>
 
         <nav className="main-nav">
@@ -336,19 +331,30 @@ function Home() {
 
         <section className="reviews container" id="reviews">
           <div className="section-heading">
-            <span>Customer reviews</span>
-            <h2>What our travelers say</h2>
+            <span>Google reviews</span>
+            <h2>Feedback from our customers</h2>
           </div>
 
           <div className="review-grid">
-            {reviews.map((review) => (
+            {googleReviews.map((review) => (
               <div className="review-card" key={review.name}>
-                <div className="stars">★★★★★</div>
+                <div className="stars" aria-label={`${review.rating} out of 5 stars`}>
+                  {'★'.repeat(review.rating)}
+                </div>
                 <p>“{review.text}”</p>
                 <strong>{review.name}</strong>
+                <span>Google review</span>
               </div>
             ))}
           </div>
+          <a
+            className="cta-btn secondary"
+            href={googleReviewsProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View all reviews on Google
+          </a>
         </section>
 
         <section className="faq container" id="faq">
@@ -402,8 +408,10 @@ function Home() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li>+91 94561 03026</li>
-              <li>chauhanshailesh906@gmail.com</li>
+              <li>Service area: Joshimath, Uttarakhand</li>
+              <li><a href="tel:+919456103026">+91 94561 03026</a></li>
+              <li><a href="mailto:chauhanshailesh906@gmail.com">chauhanshailesh906@gmail.com</a></li>
+              <li><Link to="/travel-guides/">Travel guides</Link></li>
               <li className="footer-social-links"><SocialLinks /></li>
             </ul>
           </div>

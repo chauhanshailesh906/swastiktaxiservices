@@ -45,7 +45,17 @@ export const servicePages = [
       'Need a taxi in Joshimath? Book local transfers or plan a trip to Auli, Badrinath, Govindghat and Rishikesh. Choose your vehicle and trip type, check the estimated fare, then call us to confirm availability and the final fare.',
     detailsHeading: 'Local and outstation taxi bookings from Joshimath',
     details:
-      'Swastik Taxi Services arranges taxi bookings from Joshimath for local travel and journeys across Uttarakhand. Select your destination and preferred vehicle in the booking form to view an estimate.',
+      'Joshimath can be the starting point for local transfers and onward journeys to nearby destinations. When requesting a local ride, share the exact pickup landmark, destination and whether you need a return pickup or waiting time.',
+    journeyPlanning: {
+      title: 'Plan a local taxi ride from Joshimath',
+      intro:
+        'A clear pickup and return arrangement helps the driver plan your local trip and confirm availability.',
+      points: [
+        'Name the exact pickup point and destination, rather than only the town.',
+        'Tell us if you need a one-way drop, a return ride or waiting time.',
+        'For Auli or Badrinath travel, confirm current access and road information for your date.',
+      ],
+    },
     highlights: [
       'Local and outstation trips from Joshimath',
       'Dzire and Ertiga vehicle options',
@@ -86,7 +96,17 @@ export const servicePages = [
       'Plan your journey from Joshimath to Badrinath with Swastik Taxi Services. Choose a one-way or round-trip booking and select a Dzire or Ertiga to see the configured fare estimate.',
     detailsHeading: 'Plan your Joshimath to Badrinath taxi trip',
     details:
-      'The booking form shows current configured estimates for both vehicle options and trip types. Please call before travel to confirm the final fare and vehicle availability.',
+      'Set your Joshimath pickup point and Badrinath drop-off before requesting a quote. If you plan to return the same day or need a later pickup, discuss the timing with the operator before confirming.',
+    journeyPlanning: {
+      title: 'Before travelling from Joshimath to Badrinath',
+      intro:
+        'Pilgrimage schedules and mountain-road conditions can change, so plan around current information for your travel date.',
+      points: [
+        'Check current temple schedules and official road or weather advisories.',
+        'Confirm whether your booking is one-way, includes waiting or has a return pickup.',
+        'Agree on the final fare and vehicle availability before departure.',
+      ],
+    },
     highlights: [
       'Pickup from Joshimath',
       'Dzire and Ertiga fare estimates',
@@ -111,7 +131,17 @@ export const servicePages = [
       'Looking for a taxi from Joshimath to Auli? Choose your trip type and vehicle in the Swastik Taxi Services booking form to view an estimated fare for your journey.',
     detailsHeading: 'Book your Joshimath to Auli cab',
     details:
-      'Select a Dzire or Ertiga and choose one-way or round-trip travel to view the configured estimate. Call us to confirm availability and the final fare before setting out.',
+      'Share the exact Joshimath pickup and intended Auli drop-off point. For a return ride, agree on a clear meeting point and pickup time before the driver leaves.',
+    journeyPlanning: {
+      title: 'Coordinate your Joshimath to Auli ride',
+      intro:
+        'Local access and weather may affect plans. Check current conditions and make the drop-off and return arrangements clear before you set out.',
+      points: [
+        'Confirm the Auli drop-off point and where you will meet for a return ride.',
+        'Tell the operator whether the vehicle should wait or return later.',
+        'Check any ropeway or activity schedule separately; tickets are not part of the taxi fare.',
+      ],
+    },
     highlights: [
       'Pickup from Joshimath',
       'Dzire and Ertiga fare estimates',
@@ -136,7 +166,17 @@ export const servicePages = [
       'Plan your journey from Haridwar to Badrinath with Swastik Taxi Services. Choose a one-way or round-trip booking and select a Dzire or Ertiga to see the configured fare estimate.',
     detailsHeading: 'Plan your Haridwar to Badrinath taxi trip',
     details:
-      'The booking form shows current configured estimates for both vehicle options and trip types. Please call before travel to confirm the final fare and vehicle availability.',
+      'Haridwar pickups can be arranged from an agreed location such as a hotel or station. Share the precise meeting point, travel date and passenger details, then discuss planned breaks and any overnight or return arrangements.',
+    journeyPlanning: {
+      title: 'Prepare for a Haridwar to Badrinath journey',
+      intro:
+        'Confirm the full itinerary with the operator instead of relying on an assumed arrival time or an old road update.',
+      points: [
+        'Provide the exact Haridwar pickup point and a working contact number.',
+        'Discuss breaks, return dates and any overnight plan before booking.',
+        'Check current pilgrimage and road information from official sources.',
+      ],
+    },
     highlights: [
       'Pickup from Haridwar',
       'Dzire and Ertiga fare estimates',
@@ -161,7 +201,17 @@ export const servicePages = [
       'Book a taxi from Haridwar to Joshimath with Swastik Taxi Services. Choose a one-way or round-trip journey, compare the configured fare estimates for Dzire and Ertiga, and contact us to confirm your ride.',
     detailsHeading: 'Plan your Haridwar to Joshimath journey',
     details:
-      'The booking form lets you select Haridwar pickup and Joshimath drop, choose a vehicle, and view an estimated fare. Call us before travel to confirm availability and the final fare.',
+      'Provide the exact Haridwar pickup and Joshimath drop-off details. If your schedule includes a return on another day, share that date as well so the operator can confirm the trip arrangement.',
+    journeyPlanning: {
+      title: 'Arrange your Haridwar to Joshimath taxi',
+      intro:
+        'Clear pickup, break and return details help set practical expectations for this hill journey.',
+      points: [
+        'Share your hotel, station or other agreed pickup location in Haridwar.',
+        'Discuss preferred breaks and keep your arrival plans flexible.',
+        'Check current weather and road advisories before departure.',
+      ],
+    },
     highlights: [
       'Pickup from Haridwar',
       'Dzire and Ertiga fare estimates',
@@ -186,7 +236,17 @@ export const servicePages = [
       'Arrange a taxi from Dehradun to Joshimath with Swastik Taxi Services. Select one-way or round-trip travel and your preferred vehicle to see the configured fare estimate.',
     detailsHeading: 'Book a Dehradun to Joshimath cab',
     details:
-      'Enter Dehradun as pickup and Joshimath as drop in the booking form to view the current estimate for Dzire and Ertiga. Call us to confirm the final fare and vehicle availability.',
+      'If your Dehradun pickup is at an airport, station or hotel, provide the exact meeting point and expected arrival time. Discuss the preferred breaks and your return date, if applicable, before confirming the booking.',
+    journeyPlanning: {
+      title: 'Coordinate your Dehradun to Joshimath booking',
+      intro:
+        'A precise pickup plan and flexible travel schedule make it easier to coordinate a longer hill-route booking.',
+      points: [
+        'Send the exact Dehradun pickup point and a reachable phone number.',
+        'Tell the operator your passenger and luggage count and discuss planned breaks.',
+        'Reconfirm the final fare, vehicle and current road information for your date.',
+      ],
+    },
     highlights: [
       'Pickup from Dehradun',
       'Dzire and Ertiga fare estimates',
