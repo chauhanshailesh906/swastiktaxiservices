@@ -201,8 +201,8 @@ function Home() {
             </p>
 
             <div className="hero-actions">
-              <Link to="/booking" className="cta-btn primary"><ActionIcon type="taxi" />Book Taxi</Link>
-              <a className="cta-btn secondary" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
+              <Link to="/booking" className="cta-btn primary"><ActionIcon type="taxi" />Book Now</Link>
+              <a className="cta-btn call-now" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
               <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer"><ActionIcon type="whatsapp" />WhatsApp</a>
               <SocialLinks />
             </div>
@@ -380,7 +380,7 @@ function Home() {
 
             <div className="contact-actions">
               <Link to="/booking" className="cta-btn secondary"><ActionIcon type="taxi" />Book Now</Link>
-              <a className="cta-btn primary" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
+              <a className="cta-btn call-now" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
               <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer"><ActionIcon type="whatsapp" />WhatsApp</a>
             </div>
           </div>

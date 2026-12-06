@@ -130,6 +130,19 @@
   background: #f7fbf8;
 }
 
+.cta-btn.call-now {
+  background: #25485b;
+  color: #fff;
+  border-color: #476776;
+  box-shadow: 0 8px 20px rgba(20, 54, 69, 0.2);
+}
+
+.cta-btn.call-now:hover {
+  background: #1b394b;
+  border-color: #345565;
+  box-shadow: 0 12px 24px rgba(20, 54, 69, 0.28);
+}
+
 .cta-btn.whatsapp {
   background: #1ea96c;
   color: #fff;
@@ -777,10 +790,15 @@
   }
 
   .topbar {
+    flex-direction: column;
     min-height: auto;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 8px;
     padding: 10px 12px;
+  }
+
+  .brand-header {
+    align-self: flex-start;
   }
 
   .brand-logo {
@@ -876,10 +894,15 @@
   .main-nav {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
   }
 
   .main-nav a {
+    min-width: 0;
+    padding: 7px 2px;
     text-align: center;
+    white-space: nowrap;
+    font-size: clamp(0.65rem, 3vw, 0.76rem);
   }
 
   .hero-copy h1 {
