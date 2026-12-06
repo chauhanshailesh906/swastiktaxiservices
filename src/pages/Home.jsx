@@ -169,7 +169,7 @@ function Home() {
   return (
     <div className="home-page">
       <SEO
-        title="Taxi in Joshimath, Auli & Badrinath | Swastik Taxi Services"
+        title="Swastik Taxi Services"
         description="Book reliable taxi and cab service with Swastik Taxi Services in Joshimath, Auli and Badrinath. One-way, round-trip and hill travel across Uttarakhand."
         canonicalPath="/"
         structuredData={structuredData}
