@@ -194,7 +194,7 @@ function Home() {
         <section className="hero container" id="home">
           <div className="hero-copy">
             <h1>
-              <span>Swastik Taxi Services in Joshimath, Auli &amp; Badrinath</span>
+              <span>Swastik Taxi Services in Joshimath, Auli &amp; Badrinath.</span>
             </h1>
             <p>
               Swastik Taxi Services is your travel partner in Uttarakhand. Book trusted rides for Haridwar, Badrinath, Govindghat, Auli, Joshimath and local or outstation trips.
