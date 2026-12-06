@@ -6,14 +6,19 @@ const publicAsset = (filename) => `${import.meta.env.BASE_URL}${filename}`;
 
 const businessStructuredData = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'TaxiService',
   name: 'Swastik Taxi Services',
   url: `${SITE_URL}/`,
-  image: publicAsset('logo.png'),
+  image: 'https://chauhanshailesh906.github.io/swastiktaxiservices/logo.png',
   telephone: '+91-94561-03026',
   description:
-    'Taxi service for one-way and round-trip travel in Joshimath, Auli, Badrinath, Rishikesh and across Uttarakhand.',
+    'Reliable taxi and cab service for one-way, round-trip and hill travel in Joshimath, Auli, Badrinath, Rishikesh and across Uttarakhand.',
   openingHours: 'Mo-Su 00:00-23:59',
+  priceRange: '₹₹',
+  sameAs: [
+    'https://www.instagram.com/swastiktaxiservices',
+    'https://www.facebook.com/swastiktaxiservices/',
+  ],
   areaServed: [
     'Joshimath',
     'Auli',
@@ -27,6 +32,7 @@ const businessStructuredData = {
     '@type': 'ContactPoint',
     telephone: '+91-94561-03026',
     contactType: 'reservations',
+    availableLanguage: ['English', 'Hindi'],
   },
 };
 
@@ -142,13 +148,31 @@ function Home() {
     { question: 'Do you support WhatsApp bookings?', answer: 'Yes, you can contact us directly on WhatsApp for quick booking assistance.' }
   ];
 
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      businessStructuredData,
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="home-page">
       <SEO
-        title="Taxi in Joshimath, Auli & Badrinath | Swastik"
-        description="Book reliable taxi service in Joshimath, Auli, Badrinath, Rishikesh and across Uttarakhand. One-way and round-trip rides. Call Swastik Taxi Services."
+        title="Taxi in Joshimath, Auli & Badrinath | Swastik Taxi Services"
+        description="Book reliable taxi and cab service with Swastik Taxi Services in Joshimath, Auli and Badrinath. One-way, round-trip and hill travel across Uttarakhand."
         canonicalPath="/"
-        structuredData={businessStructuredData}
+        structuredData={structuredData}
       />
       <header className="topbar container">
         <div className="brand-header">
@@ -170,7 +194,7 @@ function Home() {
         <section className="hero container" id="home">
           <div className="hero-copy">
             <h1>
-              Taxi Service in <span>Joshimath, Auli &amp; Badrinath</span>
+              <span>Swastik Taxi Services in Joshimath, Auli &amp; Badrinath</span>
             </h1>
             <p>
               Swastik Taxi Services is your travel partner in Uttarakhand. Book trusted rides for Haridwar, Badrinath, Govindghat, Auli, Joshimath and local or outstation trips.
@@ -353,6 +377,7 @@ function Home() {
             </div>
 
             <div className="contact-actions">
+              <Link to="/booking" className="cta-btn secondary"><ActionIcon type="taxi" />Book Now</Link>
               <a className="cta-btn primary" href="tel:+919456103026"><ActionIcon type="phone" />Call Now</a>
               <a className="cta-btn whatsapp" href="https://wa.me/919456103026" target="_blank" rel="noreferrer"><ActionIcon type="whatsapp" />WhatsApp</a>
             </div>
