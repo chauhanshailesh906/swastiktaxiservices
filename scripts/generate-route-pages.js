@@ -140,6 +140,7 @@ function addRenderedRoot(html, renderedMarkup) {
 const vite = await createServer({
   appType: 'custom',
   logLevel: 'error',
+  ssr: { resolve: { externalConditions: ['node', 'module-sync'] } },
   server: { middlewareMode: true },
 });
 
