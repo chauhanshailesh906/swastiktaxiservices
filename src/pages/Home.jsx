@@ -246,16 +246,18 @@ function Home() {
         </section>
 
         <section className="destination-section container" id="joshimath-taxi">
-          <div className="section-heading">
-            <span>Taxi service in Joshimath</span>
-            <h2>Book a Joshimath taxi to Auli, Badrinath or Govindghat</h2>
-          </div>
-          <p>
-            Swastik Taxi Services offers one-way and round-trip bookings for listed routes from Joshimath, including Auli, Badrinath, Govindghat and Rishikesh. Choose your route and vehicle in the booking form to see an estimated fare. Call or WhatsApp us to confirm availability and the final fare before your journey.
-          </p>
-          <div className="hero-actions">
-            <Link to="/booking" className="cta-btn primary"><ActionIcon type="taxi" />Check Route Fare</Link>
-            <a className="cta-btn secondary" href="tel:+919456103026"><ActionIcon type="phone" />Call to Confirm</a>
+          <div className="local-service-card">
+            <div className="section-heading">
+              <span>Local taxi service</span>
+              <h2>Book Swastik Taxi Services from Joshimath to Auli, Badrinath &amp; Govindghat</h2>
+            </div>
+            <p>
+              Need a reliable cab from Joshimath? Swastik Taxi Services offers one-way and round-trip rides to Auli, Badrinath, Govindghat and Rishikesh. Check your route and estimated fare online, then call us to confirm availability and your final fare.
+            </p>
+            <div className="hero-actions">
+              <Link to="/booking" className="cta-btn primary"><ActionIcon type="taxi" />Book Your Taxi</Link>
+              <a className="cta-btn secondary" href="tel:+919456103026"><ActionIcon type="phone" />Call to Confirm</a>
+            </div>
           </div>
         </section>
 
